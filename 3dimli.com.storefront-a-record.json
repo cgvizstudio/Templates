@@ -3,10 +3,10 @@
   "providerName": "3DIMLI",
   "serviceId": "storefront-a-record",
   "serviceName": "Custom Domain (A record)",
-  "version": 1,
+  "version": 2,
   "logoUrl": "https://3dimli.com/icons/3dimli-favicon.svg",
-  "description": "Connects your own custom domain to your 3DIMLI store and verifies it through DNS. This A record template supports addresses such as example.com and shop.example.com.",
-  "variableDescription": "%ipv4% is the approved hosting IPv4 address provided by 3DIMLI. %verificationToken% is the exact ownership token provided by 3DIMLI.",
+  "description": "Connects a domain or subdomain to your 3DIMLI store. Root domains can include a www redirect.",
+  "variableDescription": "%ipv4% is the hosting IPv4 address. %verificationToken% verifies ownership. %wwwTarget% is the hosting CNAME target for the optional www group.",
   "hostRequired": false,
   "syncPubKeyDomain": "3dimli.com",
   "syncRedirectDomain": "3dimli.com",
@@ -16,13 +16,23 @@
       "host": "@",
       "pointsTo": "%ipv4%",
       "ttl": 3600,
-      "essential": "Always"
+      "essential": "Always",
+      "groupId": "store"
     },
     {
       "type": "TXT",
       "host": "_3dimli",
       "data": "%verificationToken%",
       "txtConflictMatchingMode": "All",
+      "ttl": 3600,
+      "essential": "Always",
+      "groupId": "store"
+    },
+    {
+      "type": "CNAME",
+      "groupId": "www",
+      "host": "www",
+      "pointsTo": "%wwwTarget%",
       "ttl": 3600,
       "essential": "Always"
     }
